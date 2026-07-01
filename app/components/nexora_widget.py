@@ -21,7 +21,6 @@ if NEXORA_PATH not in sys.path:
     sys.path.insert(0, NEXORA_PATH)
 
 
-
 from nexora_agents import (
     research_agent,
     knowledge_agent,
@@ -81,7 +80,6 @@ def show_nexora():
     )
 
 
-
     col1, col2 = st.columns([1,5])
 
 
@@ -105,13 +103,11 @@ def show_nexora():
         )
 
 
-
     question = st.text_input(
         "",
         placeholder="Ask your health question...",
         key="nexora_input"
     )
-
 
 
     if st.button(
@@ -143,3 +139,4 @@ def show_nexora():
             st.warning(
                 "Enter your question"
             )
+            
