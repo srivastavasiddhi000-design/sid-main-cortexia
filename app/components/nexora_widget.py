@@ -21,7 +21,6 @@ if NEXORA_PATH not in sys.path:
     sys.path.insert(0, NEXORA_PATH)
 
 
-
 from nexora_agents import (
     research_agent,
     knowledge_agent,
@@ -82,7 +81,8 @@ def show_nexora():
     )
 
 
-    col1,col2 = st.columns([1,5])
+
+    col1, col2 = st.columns([1,5])
 
 
     with col1:
