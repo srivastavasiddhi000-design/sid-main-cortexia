@@ -13,7 +13,7 @@ ROOT = os.path.abspath(
 
 NEXORA_PATH = os.path.join(
     ROOT,
-    "NEXORA-Multi-AI-Agent"
+    "nexora_agents"
 )
 
 
@@ -52,11 +52,8 @@ class NexoraAgent:
 
 def show_nexora():
 
-
     if "nexora_agent" not in st.session_state:
-
         st.session_state.nexora_agent = NexoraAgent()
-
 
 
     st.markdown(
@@ -68,7 +65,6 @@ def show_nexora():
         letter-spacing:4px;
         font-size:38px;
         font-weight:800;
-        text-shadow:none;
     }
 
     .nexora-sub{
@@ -81,12 +77,10 @@ def show_nexora():
     )
 
 
-
     col1, col2 = st.columns([1,5])
 
 
     with col1:
-
         st.markdown("🤖")
 
 
@@ -106,7 +100,6 @@ def show_nexora():
         )
 
 
-
     question = st.text_input(
         "",
         placeholder="Ask your health question...",
@@ -114,20 +107,16 @@ def show_nexora():
     )
 
 
-
     if st.button(
         "ASK NEXORA",
         key="nexora_btn"
     ):
 
-
         if question:
-
 
             with st.spinner(
                 "NEXORA AI THINKING..."
             ):
-
 
                 response = (
                     st.session_state
@@ -135,9 +124,7 @@ def show_nexora():
                     .run(question)
                 )
 
-
             st.success(response)
-
 
         else:
 
