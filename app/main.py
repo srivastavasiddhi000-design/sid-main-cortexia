@@ -1,25 +1,8 @@
+import streamlit as st
 import sys
 import os
 
-ROOT = os.path.abspath(
-    os.path.join(
-        os.path.dirname(__file__),
-        ".."
-    )
-)
-
-PATHS = [
-    ROOT,
-    os.path.join(ROOT, "app"),
-    os.path.join(ROOT, "backend"),
-    os.path.join(ROOT, "modules"),
-    os.path.join(ROOT, "NEXORA-Multi-AI-Agent")
-]
-
-for p in PATHS:
-    if p not in sys.path:
-        sys.path.insert(0, p)
-import streamlit as st
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from backend.database import create_table, get_dossier
 from components.nexora_widget import show_nexora
 from components.medica_compendium import show_medica_compendium
